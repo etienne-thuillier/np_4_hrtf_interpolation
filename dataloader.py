@@ -146,7 +146,7 @@ class SOFA(Dataset):
 
         self.subject_count = len(self.dataset_entries)
 
-        if cardinality == None:
+        if cardinality is None:
             cardinality = len(self.dataset_entries)
 
         repeat = 1
