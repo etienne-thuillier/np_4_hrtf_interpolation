@@ -7,6 +7,8 @@ from functools import partial
 
 import hydra
 import numpy as np
+from numpy.fft import fft as ft
+from numpy.fft import ifft as ift
 from scipy.integrate import lebedev_rule
 import sofar
 import torch
@@ -515,9 +517,6 @@ def dict_to_list(datum, ordered_key_list):
 
 
 def to_time_aligned_hrtf_helper(h, sampling_rate, n_taps, group_delay_frequency_range=[0, 1100]):
-    from numpy.fft import fft as ft
-    from numpy.fft import ifft as ift
-
     def get_group_delay(z, fftsize):
         """
         computes group delay https://ccrma.stanford.edu/~jos/fp/Group_Delay.html
