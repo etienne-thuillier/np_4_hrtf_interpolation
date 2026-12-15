@@ -729,7 +729,7 @@ def make_rotation_matrix(rotation_axis, theta):
     :return:                rotation matrix R, which can be applied to vector following dot(M0, v)
     """
 
-    rotation_axis /= np.sqrt((rotation_axis ** 2).sum(keepdims=True))
+    rotation_axis = rotation_axis / np.sqrt((rotation_axis ** 2).sum(keepdims=True))
     R = scipy.linalg.expm(np.cross(np.eye(3), rotation_axis * theta))
 
     return R
