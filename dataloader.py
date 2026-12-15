@@ -532,10 +532,6 @@ def to_time_aligned_hrtf_helper(h, sampling_rate, n_taps, group_delay_frequency_
         """
         phasor = np.roll(z, shift=-1) / z
 
-        # plt.figure()
-        # plt.plot(phasor[:, 0, :].real.transpose())
-        # plt.plot(-phasor[:, 0, :].imag.transpose())
-
         delta_omega = 2 * np.pi / fftsize
 
         gp = - np.angle(phasor) / delta_omega
@@ -576,55 +572,8 @@ def to_time_aligned_hrtf_helper(h, sampling_rate, n_taps, group_delay_frequency_
 
         # carrier = clipdb(H, cutoff_dB) / H_mp
         carrier = H / H_mp
-        # import matplotlib.pyplot as plt
-        #
-        # # plt.plot(H_mp.real.transpose())
-        # # plt.plot(H_mp.imag.transpose())
-        # plt.plot(np.abs(H_mp[:, 0, :]).transpose())
-        # plt.plot(carrier[:, 0, :].real.transpose())
-        # # plt.plot(carrier.imag.transpose())
 
         group_delay = get_group_delay(carrier, fftsize)
-
-        # # for debugging of group delay computation using scipy reference
-        # # ---------------------------------------------------------------
-        # import scipy
-        # h_carrier = ift(carrier, axis=-1).real
-        # _, gp_ref = scipy.signal.group_delay((h_carrier[0, 0, :], 1), w=fftsize, whole=True, fs=sampling_rate)
-        # import matplotlib.pyplot as plt
-        # plt.plot(20 * np.log10(np.abs((group_delay[0, 0, :] - gp_ref) / gp_ref)))
-
-        # fig = plt.figure()
-        # plt.subplot(2, 1, 1)
-        # plt.plot(group_delay[:, 0, :].transpose())
-        # plt.xlim([0, 100])
-        # # plt.ylim([0, 0.5])
-        # plt.subplot(2, 1, 2)
-        # plt.plot(group_delay[:, 1, :].transpose())
-        # plt.xlim([0, 100])
-        # # plt.ylim([0, 0.5])
-        # # fig.savefig('/tmp/tmp/plot_%i.png' % count, format='png', dpi=150)
-        # # plt.close(fig)
-
-        # import matplotlib
-        # fig = plt.figure()
-        # plt.subplot(1, 2, 1)
-        # plt.imshow(matplotlib.colors.Normalize(vmin=0, vmax=0.5, clip=True)(group_delay[:, 0, :100]))
-        # # plt.colorbar()
-        # plt.subplot(1, 2, 2)
-        # plt.imshow(matplotlib.colors.Normalize(vmin=0, vmax=0.5, clip=True)(group_delay[:, 1, :100]))
-        # # plt.colorbar()
-        # # fig.savefig('/tmp/tmp/imshow_%i.png' % count, format='png', dpi=150)
-        # # plt.close(fig)
-        # # count += 1
-
-        # # plt.ylim((0, 0.5))
-        # # import jax.numpy as jnp
-
-        # norm = matplotlib.colors.Normalize(vmin=0, vmax=0.05, clip=True)
-        # plt.imshow(norm(np.sort(group_delay[:, 0, :])))
-        # plt.colorbar()
-        # pure_delay_frequency_cutoff = 500
 
         # weighted average of group delay in lower part of spectrum
         if isinstance(frequencies, float):
