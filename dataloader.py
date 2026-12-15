@@ -423,8 +423,6 @@ def make_spherical_integration_weights(datum, spherical_integration_weights):
     else:
         raise ValueError
 
-    # TODO: shouldn't we do w = w / w.sum() here?
-
     return {'w': w, **datum}
 
 
