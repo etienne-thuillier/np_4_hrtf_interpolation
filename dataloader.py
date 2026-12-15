@@ -1,3 +1,23 @@
+""" Data pipeline of "HRTF Interpolation Using a Spherical Neural Process Meta-Learner"
+    Thuillier, Jin and Välimäki, IEEE/ACM TASLP, 2024, https://doi.org/10.1109/TASLP.2024.3361377
+
+    One datum is one subject: the HRIRs of a SOFA file (HUTUBS in the paper; ARI and Aachen are also supported), over
+    all measured directions. It makes up an interpolation task: the HRTFs are observed in some directions, and the model
+    predicts them in the others.
+
+    Subjects are repeated up to the requested cardinality, so that one subject gives several tasks. Each datum has its
+    own random generator, seeded with seed + idx: a given index has the same mask and ear swap at every epoch.
+
+    The HRTFs are time-aligned: the pure delay of each HRIR is estimated and removed, which leaves the complex envelope.
+
+    Each batch is a list of arrays, with the observed directions first
+    (B: batch size, D: number of directions, F = n_taps / 2: number of frequency bins, without Nyquist):
+        mask                    (B, D)                  True where the HRTF is observed
+        w                       (B, D)                  spherical integration weights (do not sum to 1)
+        x                       (B, D, 3)               directions, as unit vectors
+        complex_envelope        (B, D, F, 1, 2, 2)      (..., frequency, spin, ear, real/imaginary part)
+        mu_data, sigma_data     (B, D, F, 1, 2, 2)      mean and standard deviation over the training set
+"""
 import logging
 import os
 import pickle
