@@ -37,6 +37,7 @@ from omegaconf import OmegaConf, DictConfig, ListConfig
 from torch.utils.data import Dataset, DataLoader
 from torchvision.transforms import Compose
 
+from dataset_statistics import get_statistics
 from utilities.coordinate_system import sph2cart__matlab
 from utilities.mps import mps
 from utilities.utilities import register_resolvers, permutation_from_A_to_B, lebedev_degree_2_order
@@ -793,11 +794,17 @@ def draw_uniform_s2_grid(rng, x, uniform_s2_grids, index=None):
     return mask
 
 
-@hydra.main(version_base=None, config_path="conf", config_name="train_sofa_loader")
+@hydra.main(version_base=None, config_path="conf", config_name="train")
 def demo(cfg: DictConfig) -> None:
     print(OmegaConf.to_yaml(cfg))
 
-    dataloader = hydra.utils.instantiate(cfg.data.train)
+    transforms = hydra.utils.instantiate(cfg.data.transforms)(statistics=get_statistics(cfg),
+                                                              observation_count=None,
+                                                              min_observation_count=0,
+                                                              p_permute_ears=0.5,
+                                                              p_bernoulli_mask=0.5)
+    dataloader = hydra.utils.instantiate(cfg.data.dataloader_factory)(split='train', transforms=transforms,
+                                                                      **cfg.data.splits.train)
 
     for i, (mask, w, x, complex_envelope, mu_data, sigma_data) in enumerate(dataloader):
         print(f"batch {i}")
