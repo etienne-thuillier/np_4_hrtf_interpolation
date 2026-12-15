@@ -54,7 +54,7 @@ transforms:
   observation_count: ???
   min_observation_count: ???
   max_observation_count: ${data.max_observation_count}
-  p_bernouilli_mask: ??? # 0.5
+  p_bernoulli_mask: ??? # 0.5
   uniform_s2_grids:
     _target_: dataloader.from_pickle_file
     data_path: ${paths.data}/uniform_s2_grids.pickle

@@ -58,7 +58,7 @@ def make_callbacks(cfg, eval_key, metrics, writer, statistics, split, output_pat
                                       min_observation_count=0,
                                       max_observation_count=cfg.data.max_observation_count,
                                       p_permute_ears=0.5,
-                                      p_bernouilli_mask=0.5)
+                                      p_bernoulli_mask=0.5)
 
     dataloader_factory = hydra.utils.instantiate(cfg.data.dataloader_factory)
     loader_factory = partial(dataloader_factory, split=split, **cfg.data.splits[split])
@@ -72,7 +72,7 @@ def make_callbacks(cfg, eval_key, metrics, writer, statistics, split, output_pat
         else:
             checkpoint_manager = None
 
-        transforms = transform_chain_factory(p_bernouilli_mask=0.0)
+        transforms = transform_chain_factory(p_bernoulli_mask=0.0)
         eval_iter = loader_factory(transforms=transforms)
 
         callbacks.update({'evaluation': partial(cb.filter_callback,
@@ -90,7 +90,7 @@ def make_callbacks(cfg, eval_key, metrics, writer, statistics, split, output_pat
                              min_observation_count=None,
                              max_observation_count=None,
                              p_permute_ears=0.5,
-                             p_bernouilli_mask=0.0)
+                             p_bernoulli_mask=0.0)
 
         count_2_iterable = {f'{count}': loader_factory(transforms=transforms(observation_count=count))
                             for count in range(cfg.callbacks['metric vs sample count'].sample_count_step,
@@ -116,7 +116,7 @@ def make_callbacks(cfg, eval_key, metrics, writer, statistics, split, output_pat
                              min_p=None,
                              max_p=None,
                              p_permute_ears=0.5,
-                             p_bernouilli_mask=0.0)
+                             p_bernoulli_mask=0.0)
 
         count_2_iterable = {f'{count}': loader_factory(transforms=transforms(p=count / 1730))
                             for count in cfg.callbacks['plot examples'].sample_counts}
@@ -146,7 +146,7 @@ def make_callbacks(cfg, eval_key, metrics, writer, statistics, split, output_pat
         callbacks.update({'plot examples': callback})
 
     if 'evaluate uncertainty miscalibration' in cfg.callbacks.keys():
-        transforms = transform_chain_factory(p_bernouilli_mask=0.0)
+        transforms = transform_chain_factory(p_bernoulli_mask=0.0)
         callback = partial(cb.filter_callback,
                            callback=partial(evaluate_uncertainty_miscalibration__helper,
                                             key=eval_key,

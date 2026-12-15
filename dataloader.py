@@ -237,7 +237,7 @@ def worker_init_fn(worker_id):
 
 def make_transform_chain_4_train_and_eval(target_sample_rate, n_taps, group_delay_frequency_range,
                                           statistics, spherical_integration_weights, p_permute_ears, observation_count,
-                                          min_observation_count, max_observation_count, p_bernouilli_mask,
+                                          min_observation_count, max_observation_count, p_bernoulli_mask,
                                           uniform_s2_grids, ordered_key_list=None):
 
     if ordered_key_list is None:
@@ -285,7 +285,7 @@ def make_transform_chain_4_train_and_eval(target_sample_rate, n_taps, group_dela
             partial(randomly_permute_ears, p_permute_ears=p_permute_ears),
             partial(draw_mask, observation_count=observation_count,
                     min_observation_count=min_observation_count, max_observation_count=max_observation_count,
-                    p_bernouilli_mask=p_bernouilli_mask, uniform_s2_grids=uniform_s2_grids),
+                    p_bernoulli_mask=p_bernoulli_mask, uniform_s2_grids=uniform_s2_grids),
             sort_mask,
             partial(dict_to_list, ordered_key_list=ordered_key_list)]
 
@@ -477,7 +477,7 @@ def from_pickle_file(data_path):
     return data
 
 
-def draw_mask(datum, observation_count, min_observation_count, max_observation_count, p_bernouilli_mask,
+def draw_mask(datum, observation_count, min_observation_count, max_observation_count, p_bernoulli_mask,
               uniform_s2_grids):
     max_observation_count_in_uniform_grid = ((uniform_s2_grids[-1] ** 2).sum(-1) > 1e-4).sum()
 
@@ -491,7 +491,7 @@ def draw_mask(datum, observation_count, min_observation_count, max_observation_c
 
     n_datapoints = datum['x'].shape[0]
 
-    if datum['rng'].random() < p_bernouilli_mask:
+    if datum['rng'].random() < p_bernoulli_mask:
 
         valid_mask = False
         while not valid_mask:
@@ -500,9 +500,9 @@ def draw_mask(datum, observation_count, min_observation_count, max_observation_c
             min_p = min_observation_count / n_datapoints if min_observation_count is not None else None
             max_p = max_observation_count / n_datapoints if max_observation_count is not None else None
 
-            mask = draw_bernouilli_mask(rng=datum['rng'], x=datum['x'], x_weights=datum['w'], p=p, min_p=min_p,
-                                        max_p=max_p,
-                                        precision=1.0e-5, min_precision=None, max_precision=None)
+            mask = draw_bernoulli_mask(rng=datum['rng'], x=datum['x'], x_weights=datum['w'], p=p, min_p=min_p,
+                                       max_p=max_p,
+                                       precision=1.0e-5, min_precision=None, max_precision=None)
 
             if np.all(mask.sum(-1) <= max_observation_count):
                 valid_mask = True
@@ -695,7 +695,7 @@ def get_source_position_in_cartesian_coordinates_from_sofa(sofa_object):
     return x_out
 
 
-def draw_bernouilli_mask(rng, x, x_weights, p, min_p, max_p, precision, min_precision, max_precision):
+def draw_bernoulli_mask(rng, x, x_weights, p, min_p, max_p, precision, min_precision, max_precision):
     """ Draw context mask with shape x.shape[:-1] using a spherical Gaussian kernel.
 
         p:          percentage of coordinates which mask is drawn with positive value

@@ -267,7 +267,7 @@ def main(cfg: DictConfig) -> None:
                                              min_observation_count=0.0,
                                              max_observation_count=cfg.data.max_observation_count,
                                              p_permute_ears=0.5,
-                                             p_bernouilli_mask=0.5)
+                                             p_bernoulli_mask=0.5)
 
         dataloader_factory = hydra.utils.instantiate(cfg.data.dataloader_factory)
         train_loader = dataloader_factory(split='train',
