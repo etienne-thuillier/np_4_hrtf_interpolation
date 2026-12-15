@@ -547,7 +547,7 @@ def to_time_aligned_hrtf_helper(h, sampling_rate, n_taps, group_delay_frequency_
 
         returns group quantified as number of samples
         """
-        phasor = np.roll(z, shift=-1) / z
+        phasor = np.roll(z, shift=-1, axis=-1) / z
 
         delta_omega = 2 * np.pi / fftsize
 
