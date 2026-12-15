@@ -260,7 +260,6 @@ def make_transform_chain_4_train_and_eval(target_sample_rate, n_taps, group_dela
             *insert_dataset_statistics_,
             partial(make_spherical_integration_weights,
                     spherical_integration_weights=spherical_integration_weights),
-            # partial(truncate_sequence_dim, i_start=, i_end=)
             partial(randomly_permute_ears, p_permute_ears=p_permute_ears),
             partial(draw_mask, observation_count=observation_count,
                     min_observation_count=min_observation_count, max_observation_count=max_observation_count,
@@ -418,7 +417,7 @@ def make_spherical_integration_weights(datum, spherical_integration_weights):
         x_ = x_.transpose()
 
         p = permutation_from_A_to_B(datum['x'], x_, tol=1e-4)
-        assert np.allclose(datum['x'], x_[p])   #, rtol=1.e-4, atol=1.e-6)
+        assert np.allclose(datum['x'], x_[p])
         w = w[p]
 
     else:
@@ -538,7 +537,6 @@ def to_time_aligned_hrtf_helper(h, sampling_rate, n_taps, group_delay_frequency_
 
         return gp
 
-    # minimum_phase_processor=partial(minimum_phase_jos, fftsize=256, mps_cutoff_dB=-40)
     def pure_delay_wegd(h, fftsize, frequencies, sampling_rate, minimum_phase_processor, axis=-1):
         """
         Weighted excess group delay (WEGD) method for extraction of pure delay component of hrirs according to
@@ -570,7 +568,6 @@ def to_time_aligned_hrtf_helper(h, sampling_rate, n_taps, group_delay_frequency_
         h_mp = minimum_phase_processor(h)
         H_mp = ft(h_mp, n=fftsize, axis=-1)
 
-        # carrier = clipdb(H, cutoff_dB) / H_mp
         carrier = H / H_mp
 
         group_delay = get_group_delay(carrier, fftsize)
@@ -644,7 +641,7 @@ def to_time_aligned_hrtf_helper(h, sampling_rate, n_taps, group_delay_frequency_
     pure_delay = pure_delay_wegd(h=h,
                                  fftsize=n_taps,
                                  frequencies=group_delay_frequency_range,
-                                 sampling_rate=sampling_rate,  # 44100 * fftsize / 256,
+                                 sampling_rate=sampling_rate,
                                  minimum_phase_processor=partial(minimum_phase_jos,
                                                                  fftsize=n_taps * 8,
                                                                  mps_cutoff_dB=-40),
@@ -663,7 +660,6 @@ def get_source_position_in_cartesian_coordinates_from_sofa(sofa_object):
 
         x1, x2, x3 = sofa_object.SourcePosition.transpose()
 
-        # assert np.allclose(x1 ** 2 + x2 ** 2 + x3 ** 2, 1), 'expect hrtf measured at location on sphere of unit radius'
         x_out = np.stack((x1, x2, x3), axis=-1)
 
     elif sofa_object.SourcePosition_Type == 'spherical' and sofa_object.SourcePosition_Units == 'degree, degree, metre':
@@ -784,7 +780,6 @@ def demo(cfg: DictConfig) -> None:
 
     for i, (mask, w, x, complex_envelope, mu_data, sigma_data) in enumerate(dataloader):
         print(f"batch {i}")
-        # print(f"sofa_file: {len(sofa_file)}")
         print(f"mask: {mask.shape}")
         print(f"w: {w.shape}")
         print(f"x: {x.shape}")
