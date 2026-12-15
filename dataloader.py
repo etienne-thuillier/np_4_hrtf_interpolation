@@ -671,6 +671,10 @@ def get_source_position_in_cartesian_coordinates_from_sofa(sofa_object):
         x_out = sph2cart__matlab(azimuth=np.deg2rad(azimuth), elevation=np.deg2rad(elevation), radius=radius)
         x_out = np.stack(x_out, axis=-1)
 
+    else:
+        raise ValueError(f'source position not supported: type {sofa_object.SourcePosition_Type}, '
+                         f'units {sofa_object.SourcePosition_Units}')
+
     return x_out
 
 
