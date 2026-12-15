@@ -47,7 +47,7 @@ logger = logging.getLogger(__name__)
 """ torch dataset """
 
 
-def hutubs_files_from_plit(dataset_dir, split, basename_suffix):
+def hutubs_files_from_split(dataset_dir, split, basename_suffix):
     assert basename_suffix in ['simulated', 'measured']
 
     basenames = os.listdir(dataset_dir)
@@ -84,7 +84,7 @@ def hutubs_files_from_plit(dataset_dir, split, basename_suffix):
     return [os.path.join(dataset_dir, entry) for entry in dataset_entries]
 
 
-def ari_files_from_plit(dataset_dir, split):
+def ari_files_from_split(dataset_dir, split):
     basenames = os.listdir(dataset_dir)
     basenames = [basename for basename in basenames if basename.split('_nh')[0] == 'hrtf']
 
@@ -118,7 +118,7 @@ def ari_files_from_plit(dataset_dir, split):
     return [os.path.join(dataset_dir, entry) for entry in dataset_entries]
 
 
-def aachen_files_from_plit(dataset_dir, split):
+def aachen_files_from_split(dataset_dir, split):
     basenames = os.listdir(dataset_dir)
     basenames = [basename for basename in basenames if basename.split('.')[-1] == 'sofa']
 
@@ -157,15 +157,15 @@ class SOFA(Dataset):
         self.sofa_dir = sofa_dir
         self.dataset_entries = list()
         if 'hutubs_simulated' in sofa_sets:
-            self.dataset_entries += hutubs_files_from_plit(dataset_dir=os.path.join(sofa_dir, 'hutubs'), split=split,
+            self.dataset_entries += hutubs_files_from_split(dataset_dir=os.path.join(sofa_dir, 'hutubs'), split=split,
                                                            basename_suffix='simulated')
         if 'hutubs_measured' in sofa_sets:
-            self.dataset_entries += hutubs_files_from_plit(dataset_dir=os.path.join(sofa_dir, 'hutubs'), split=split,
+            self.dataset_entries += hutubs_files_from_split(dataset_dir=os.path.join(sofa_dir, 'hutubs'), split=split,
                                                            basename_suffix='measured')
         if 'ari' in sofa_sets:
-            self.dataset_entries += ari_files_from_plit(dataset_dir=os.path.join(sofa_dir, 'ari'), split=split)
+            self.dataset_entries += ari_files_from_split(dataset_dir=os.path.join(sofa_dir, 'ari'), split=split)
         if 'aachen' in sofa_sets:
-            self.dataset_entries += aachen_files_from_plit(dataset_dir=os.path.join(sofa_dir, 'aachen'), split=split)
+            self.dataset_entries += aachen_files_from_split(dataset_dir=os.path.join(sofa_dir, 'aachen'), split=split)
 
         self.subject_count = len(self.dataset_entries)
 
