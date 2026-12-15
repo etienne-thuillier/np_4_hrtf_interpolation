@@ -576,7 +576,7 @@ def to_time_aligned_hrtf_helper(h, sampling_rate, n_taps, group_delay_frequency_
         if isinstance(frequencies, float):
             # trimming case
             assert frequencies > 0 and frequencies < 1
-            assert False, 'not yet coded'
+            raise NotImplementedError('trimming')
 
         elif isinstance(frequencies, tuple) or isinstance(frequencies, list) or isinstance(frequencies, ListConfig):
             # frequency range case
